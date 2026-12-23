@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Life Tracker | PONRAJ .P</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="stars"></div>
+<aside class="sidebar">
+  <div class="brand"><div class="crown">♛</div><div class="brand-year">2027</div><div class="brand-script">Life Tracker</div></div>
+  <nav>
+    <button class="nav active" data-page="home"><span>⌂</span>Home</button>
+    <button class="nav" data-page="attendance"><span>▦</span>Daily Attendance</button>
+    <button class="nav" data-page="savings"><span>🐷</span>Money Savings</button>
+    <button class="nav" data-page="analysis"><span>▥</span>Analysis</button>
+    <button class="nav" data-page="history"><span>▤</span>Daily History</button>
+    <button class="nav" data-page="settings"><span>⚙</span>Settings</button>
+  </nav>
+  <div class="dream-card"><b>Dream Big...</b><br>Achieve More... 🚀</div>
+  <div class="side-sign"><div>━━━━ ♛ ━━━━</div><b>PONRAJ .P</b><i>Never Ever Give Up</i><strong>〰♡〰</strong></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="date-pill">▦ <span>01 Jan 2027 – 31 Dec 2027</span>⌄</div><div class="motto">♛ <i>Your Life. Your Rules.</i> <span class="avatar">P</span></div></header>
+  <section id="page-home" class="page active-page">
+    <div class="hero">
+      <div class="hero-bottom">
+        <div class="stat"><span>▦</span><small>Total Days</small><b>365</b></div>
+        <div class="stat green"><span>✓</span><small>Present</small><b id="presentCount">0</b></div>
+        <div class="stat pink"><span>×</span><small>Absent</small><b id="absentCount">0</b></div>
+        <div class="stat gold"><span>★</span><small>Exam</small><b id="examCount">0</b></div>
+        <div class="stat blue"><span>☂</span><small>Leave</small><b id="leaveCount">0</b></div>
+      </div>
+    </div>
+    <div class="right-widgets">
+      <article class="glass goal-widget"><h3>⭐ 2027 Goal <span>🎯</span></h3><div class="goal-amount" id="goalAmount">₹1,00,000</div><div class="progress"><i id="goalProgress"></i></div><div class="goal-foot"><span id="goalPercent">0%</span><small id="goalSaved">Saved ₹0</small></div><blockquote>“Small Steps...<br>Big Changes...”</blockquote></article>
+      <article class="glass days-widget"><h3>◷ Days Left</h3><div class="days-number" id="daysLeft">365</div><small>in 2027</small></article>
+      <article class="glass quote-widget"><h3>❝ Today's Quote</h3><p id="quoteText">Dream Big...<br>Work Hard...<br>Make it Happen...</p></article>
+    </div>
+    <div class="home-lower">
+      <article class="glass mini-panel"><h3>🐷 Weekly Savings</h3><div class="saving-big" id="weekSaved">₹0</div><p id="weekLabel">This week</p><small id="nextSavingsDate">Next update: Saturday</small></article>
+      <article class="glass mini-panel quick"><h3>⚡ Quick Actions</h3><div class="quick-actions"><button data-goto="attendance">▦<small>Update<br>Attendance</small></button><button data-goto="analysis">▥<small>View<br>Analysis</small></button><button data-goto="savings">🐷<small>Add<br>Savings</small></button><button data-goto="history">▤<small>Daily<br>History</small></button></div></article>
+      <article class="glass mini-panel progress-panel"><h3>📊 Your Progress</h3><div class="progress-line"><div class="donut" id="attendanceDonut"><b id="attendancePercent">0%</b></div><div class="legend"><span>🟢 Present <b id="legendPresent">0</b></span><span>🔴 Absent <b id="legendAbsent">0</b></span><span>⭐ Exam <b id="legendExam">0</b></span><span>🔵 Leave <b id="legendLeave">0</b></span></div></div></article>
+    </div>
+  </section>
+
+  <section id="page-attendance" class="page">
+    <div class="section-heading"><div><small>YOUR DAILY ROUTINE</small><h2>Daily Attendance</h2></div><div class="year-chip">2027 • 365 DAYS</div></div>
+    <div class="content-grid attendance-grid">
+      <article class="glass calendar-panel"><div class="panel-title"><h3>📅 Attendance Calendar</h3><div class="month-controls"><button id="prevMonth">‹</button><b id="monthTitle">January 2027</b><button id="nextMonth">›</button></div></div><div class="calendar" id="calendar"></div><div class="calendar-key"><span>🟢 Present</span><span>🔴 Absent</span><span>⭐ Exam</span><span>🔵 Leave</span></div></article>
+      <article class="glass mark-panel"><h3>▣ Mark Attendance</h3><div class="selected-date" id="selectedDateLabel">01 January 2027</div><p class="muted">Select a date, then tap a status. Your update saves immediately.</p><div class="status-grid"><button class="status-btn present" data-status="Present">✓ <span>Present</span></button><button class="status-btn absent" data-status="Absent">✕ <span>Absent</span></button><button class="status-btn exam" data-status="Exam">★ <span>Exam</span></button><button class="status-btn leave" data-status="Leave">☂ <span>Leave</span></button></div><label class="field-label" for="attendanceNote">Optional note</label><textarea id="attendanceNote" maxlength="300" placeholder="Add a short note for this day..."></textarea><div class="status-current" id="currentStatus">No status marked for this day.</div><div class="save-hint" id="saveHint">Changes are saved automatically in your local database.</div></article>
+    </div>
+  </section>
+
+  <section id="page-savings" class="page">
+    <div class="section-heading"><div><small>BUILD YOUR FUTURE</small><h2>Money Savings</h2></div><div class="year-chip">🎯 Goal: <span id="savingGoalTitle">₹1,00,000</span></div></div>
+    <div class="savings-layout"><article class="glass savings-summary"><h3>💰 Your 2027 Savings</h3><div class="saving-total" id="totalSaved">₹0</div><div class="progress"><i id="savingProgress"></i></div><div class="saving-summary-row"><span>Goal <b id="savingGoal">₹1,00,000</b></span><span>Remaining <b id="remainingGoal">₹1,00,000</b></span></div><div class="weekly-highlight"><span>🐷</span><div><b id="weeklySavedLarge">₹0</b><small>Saved this week</small></div></div></article>
+    <article class="glass add-saving"><h3>＋ Add Weekly Savings</h3><p class="muted">Choose one of the 2027 Saturdays to record your weekly deposit.</p><label class="field-label" for="savingDate">Saturday deposit date</label><select id="savingDate" aria-label="Choose a Saturday in 2027"></select><label class="field-label">Amount (₹)</label><input id="savingAmount" type="number" min="1" step="0.01" placeholder="Example: 500"><label class="field-label">Note (optional)</label><input id="savingNote" maxlength="300" placeholder="Saturday weekly savings"><button class="primary-btn" id="addSaving">＋ Save Entry</button><p class="save-hint" id="savingHint">Entries are stored permanently in your local database.</p></article></div>
+    <article class="glass table-panel"><h3>📚 Savings History</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Amount</th><th>Note</th></tr></thead><tbody id="savingsRows"></tbody></table></div></article>
+  </section>
+
+  <section id="page-analysis" class="page">
+    <div class="section-heading"><div><small>KNOW YOUR CONSISTENCY</small><h2>Analysis</h2></div><div class="year-chip">2027 Overview</div></div>
+    <div class="analysis-cards"><article class="glass analysis-card"><small>Attendance rate</small><b id="analysisAttendance">0%</b><div class="progress"><i id="analysisAttendanceBar"></i></div></article><article class="glass analysis-card"><small>Total saved</small><b id="analysisSaved">₹0</b><div class="progress"><i id="analysisSavingBar"></i></div></article><article class="glass analysis-card"><small>Days tracked</small><b id="trackedDays">0 / 365</b><div class="progress"><i id="trackedBar"></i></div></article></div>
+    <div class="analysis-layout"><article class="glass chart-panel"><h3>📊 Attendance Breakdown</h3><div class="bar-chart" id="barChart"></div></article><article class="glass chart-panel"><h3>🎯 Goal Progress</h3><div class="big-donut" id="goalDonut"><b id="goalDonutText">0%</b></div><p class="muted center" id="goalInsight">Your first step starts today.</p></article></div>
+  </section>
+
+  <section id="page-history" class="page">
+    <div class="section-heading"><div><small>EVERY DAY COUNTS</small><h2>Daily History</h2></div><div class="year-chip">2027 • Saved records</div></div>
+    <article class="glass table-panel"><div class="history-tools"><h3>▤ Attendance Records</h3><input id="historySearch" placeholder="Search date or status..."></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Status</th><th>Note</th><th>Last updated</th></tr></thead><tbody id="historyRows"></tbody></table></div></article>
+    <article class="glass table-panel"><h3>🐷 Savings Records</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Amount</th><th>Note</th></tr></thead><tbody id="historySavingsRows"></tbody></table></div></article>
+  </section>
+
+  <section id="page-settings" class="page">
+    <div class="section-heading"><div><small>MAKE IT YOURS</small><h2>Settings</h2></div><div class="year-chip">Personal preferences</div></div>
+    <article class="glass settings-panel"><h3>👑 Personalize your tracker</h3><label class="field-label">Display name</label><input id="profileInput" maxlength="40" value="PONRAJ .P"><label class="field-label">2027 savings goal (₹)</label><input id="goalInput" type="number" min="1" value="100000"><label class="field-label">Today's quote</label><textarea id="quoteInput" maxlength="120">Dream Big... Work Hard... Make it Happen...</textarea><button class="primary-btn" id="saveSettings">Save Settings</button><div class="settings-divider"></div><h3>🔐 Your data</h3><p class="muted">Your attendance and savings are stored in the SQLite database on this laptop. Records are not automatically deleted. You can download a backup anytime.</p><a class="primary-btn link-btn" href="/api/export">⬇ Download Full Backup</a><div class="warning-note">Tip: Keep a backup copy if you reinstall Windows or move this project to another computer.</div></article>
+  </section>
+  <footer>© 2027 Life Tracker. All Rights Reserved. <span>Powered by Dreams 👑</span></footer>
+</main>
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
